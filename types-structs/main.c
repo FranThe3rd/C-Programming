@@ -48,3 +48,4 @@ int main() {
   };
   printf("Vector = < %f,%f >\n", v.x, v.y); // Use % in the beggining in order to add certain variable types in a string
   return 0;
+}
