@@ -24,6 +24,11 @@ typedef double f64;
 typedef i8 b8;
 typedef i32 b32;
 
+typedef struct {
+  f32 x;
+  f32 y;
+} vec2f;
+
 
 int main() {
   i32 x = 123;
@@ -34,5 +39,13 @@ int main() {
   *px = 321; // We are derefrencing the variable in order to modify the value for x
   printf("Int: %d \nMemory Address: %p \n", x, px);
 
+  printf("\n");
+
+  vec2f v = {1,2}; //Instatiating the struct created
+  vec2f* pv = &v;
+  printf("Original Vector Struct: %f %f \n",v.x,v.y);
+  pv->x = 3; // This derefrences the variable and modifies the value in the same time "->"
+  pv->y = 4;
+  printf("Modified Vector Struct: %f %f \n",v.x,v.y);
   return 0;
 }
