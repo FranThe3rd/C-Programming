@@ -4,46 +4,49 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
-// Signed Ints
-typedef int8_t i8;
-typedef int16_t i16;
-typedef int32_t i32;
-typedef int64_t i64;
+/*
+ * Stack memory is short-lived, automatically managed memory used for local variables,
+ * function parameters, and return addresses that gets cleared when a function or block scope ends
+*/ 
 
-// Unsigned Ints
-typedef uint8_t u8;
-typedef uint16_t u16;
-typedef uint32_t u32;
-typedef uint64_t u64;
+/*
+ * Heap memory is a larger region of memory for long-lived data and larger allocations that persists across
+ * scopes until you manually allocate it with "malloc" and deallocate it with "free".
+*/ 
 
-//Float
-typedef float f32;
-// Double
-typedef double f64;
+// Just remember in other programming langues, arrays are stored on the heap because those langauges treates arrays as 
+// objects and use automatic garbage collection to clean them up later, with c it's more flexible depending how you do it.
 
-//Booleans
-typedef i8 b8;
-typedef i32 b32;
+int* alllocateOnHeap(int size) {
 
+  //int* array is local variable that will be in the stack, while malloc  allocates (reserves) a block of bytes on the heap.
 
-typedef struct {
-  f32 x;
-  f32 y;
-} vec2f;
+  int* array = (int*)malloc(sizeof(int) * size); //  malloc is a function a specific number of bytes on the heap while your program is running
+  printf("\nInside allocateOnHeap function: \n\n");
+  printf("Heap Memory Address: %p\n", array);
+  printf("Stack Memory Address: %p\n", &array);
+
+  for (int i = 0; i < size; i++) {
+    array[i] = i;
+  }
+  return array;
+}
+
 
 
 
 int main() {
-  u32 num_vectors = 1000;
-  vec2f* vectors = (vec2f*)malloc(sizeof(vec2f) * num_vectors);
+  int size = 10;
+  int* heapData = alllocateOnHeap(size);
 
-  for (u32 i = 0; i < num_vectors; i++) {
-    vectors[i].x = i * 1;
-    vectors[i].y = i * 2;
+  printf("\nInside of main function: \n\n");
+  printf("Heap Memory Address: %p\n", heapData);
+  printf("Stack Memory Address: %p\n\n", &heapData);
+
+  for(int i = 0; i < size; i++) {
+    printf("heapData[%d]=%d\n",i,heapData[i]);
   }
 
-  free(vectors); 
-
-
+  free(heapData); // free is a built-in C function that releases heap memory you previously reserved with malloc, calloc, or realloc
   return 0;
 }
