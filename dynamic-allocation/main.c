@@ -11,7 +11,7 @@
 
 /*
  * Heap memory is a larger region of memory for long-lived data and larger allocations that persists across
- * scopes until you manually allocate it with "malloc" and deallocate it with "free".
+ * scopes until you manually allocate it with "malloc" and deallocate it with "free". Examples would be objects, or s
 */ 
 
 // Just remember in other programming langues, arrays are stored on the heap because those langauges treates arrays as 
@@ -21,7 +21,7 @@ int* alllocateOnHeap(int size) {
 
   //int* array is local variable that will be in the stack, while malloc  allocates (reserves) a block of bytes on the heap.
 
-  int* array = (int*)malloc(sizeof(int) * size); //  malloc is a function a specific number of bytes on the heap while your program is running
+  int* array = (int*)malloc(sizeof(int) * size); //  malloc is a function that specifies a number of bytes on the heap while your program is running
   printf("\nInside allocateOnHeap function: \n\n");
   printf("Heap Memory Address: %p\n", array);
   printf("Stack Memory Address: %p\n", &array);
