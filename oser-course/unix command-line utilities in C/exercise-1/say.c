@@ -16,7 +16,7 @@
 
 int main(int argc, char *argv[]) { // so argc is the total items on the command line, argv is an array of C-strings (char*) containing the actual text of each argument.
 
-    for (int i = 1; i < argc; ++i) {
+    for (int i = 1; i < argc; ++i) { // we start at 1 ince ./say would be at argv[0]
         if (i > 1) {
             printf(" ");
         }
