@@ -34,7 +34,7 @@ printf("Original Array\n");
   printf("\n");
 
 printf("Modified by *nums=6\n");
-  *nums = 6; // If you dereference an array it will point to the first value of the arrat;
+  *nums = 6; // If you dereference an array it will point to the first value of the array;
   for (u32 i = 0; i < 5; i++) {
     printf("%d ",nums[i]);
   }

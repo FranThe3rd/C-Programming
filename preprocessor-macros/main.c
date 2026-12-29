@@ -22,39 +22,24 @@ typedef double f64;
 //Booleans
 typedef i8 b8;
 typedef i32 b32;
+
+// In C, the preprocessor runs before the actual compilation begins. It handles things like including files and defining macros.
+// Preprocessor commands begin with a # symbol and are called directives.
+
+#define PI 3.14 // Example of a macro
+
+// Note: A #define line has no = and no semicolon (;). The preprocessor replaces PI with everything after the name, 
+// so #define PI = 3.14; would put = 3.14; into your code.
+
+#define SQUARE(x) ((x) * (x)) // another example of a macro
  
-typedef struct {
-  // is a user-defined data type that assigns readable names to a set of integer constants
-  enum {
-    SHAPE_SQUARE,
-    SHAPE_CIRCLE,
-    SHAPE_TRIANGLE
-  } kind;
-
-  // Union means that all of these are stacked on top of eachother and the size of the union is the maximum
-  // size of each of its members. For example, the square and circle are both 4 bytes, but the triangle is 8 bytes,
-  // so the union is 8 bytes.
-  union {
-    struct {f32 s;} square;
-    struct {f32 r;} circle;
-    struct {f32 b,h;} triangle;
-  } contents;
-
-} shape;
 
 int main() {
 
-  shape s = {
-    .kind = SHAPE_CIRCLE,
-    .contents.circle.r = 123
-  };
+  int number = 7;
+    printf("Value of PI: %.2f\n", PI);
+    printf("Squared Value of %d is %d\n",number,SQUARE(number));
 
-  shape* shapes = NULL;
 
-  for (u32 i = 0; i < 123; i++) {
-    switch(shapes[i].kind) {
-      case SHAPE_CIRCLE;
-    }
-  }
-  return 0;
+ return 0;
 }
