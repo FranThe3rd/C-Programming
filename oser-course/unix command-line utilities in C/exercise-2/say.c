@@ -1,7 +1,8 @@
 #include <stdio.h>
 
 
-/* 
+/* Exercise 2 - Write regression tests and debug the say command
+ *
  * I used the cmp command to compare my text files byte by byte. When I compared one-word.txt and two-word.txt using cmp, 
  * it reported that they differed at byte 6, line 1. This was expected because the files contain different output.
  * I also learned that cmp only compares two files at a time. When I tried comparing three files in one command, 
